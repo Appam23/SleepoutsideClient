@@ -17,3 +17,5 @@ const products = defineCollection({
     return data.results
   },
 });
+
+export const collections = { products };
