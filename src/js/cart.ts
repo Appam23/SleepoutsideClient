@@ -1,14 +1,24 @@
-import { getLocalStorage } from "./utils.mjs";
+import {
+  getLocalStorage,
+  setLocalStorage,
+  updateCartCount,
+} from "./utils.mjs";
 import type { Product } from "./types.mjs";
 
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart");
-  const htmlItems = cartItems.map((item: Product) => cartItemTemplate(item));
   const listEl = document.querySelector(".product-list");
-  if (listEl) listEl.innerHTML = htmlItems.join("");
+  if (!listEl) return;
+
+  const htmlItems = cartItems.map((item: Product, index: number) =>
+    cartItemTemplate(item, index),
+  );
+  listEl.innerHTML = htmlItems.length
+    ? htmlItems.join("")
+    : '<li class="cart-empty">Your cart is empty.</li>';
 }
 
-function cartItemTemplate(item: Product) {
+function cartItemTemplate(item: Product, index: number) {
   const newItem = `<li class="cart-card divider">
   <a href="#" class="cart-card__image">
     <img
@@ -22,9 +32,43 @@ function cartItemTemplate(item: Product) {
   <p class="cart-card__color">${item.colors[0].colorName}</p>
   <p class="cart-card__quantity">qty: 1</p>
   <p class="cart-card__price">$${item.finalPrice}</p>
+  <button type="button" class="cart-card__remove" data-remove-index="${index}">
+    Remove
+  </button>
 </li>`;
 
   return newItem;
 }
+
+function removeCartItem(event: Event) {
+  if (!(event.target instanceof Element)) return;
+
+  const button = event.target.closest<HTMLButtonElement>(
+    "[data-remove-index]",
+  );
+  if (!button) return;
+
+  const index = Number(button.dataset.removeIndex);
+  const cartItems = getLocalStorage("so-cart");
+
+  if (
+    !Array.isArray(cartItems) ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= cartItems.length
+  ) {
+    console.error("Unable to remove cart item: invalid item index.");
+    return;
+  }
+
+  cartItems.splice(index, 1);
+  setLocalStorage("so-cart", cartItems);
+  updateCartCount();
+  renderCartContents();
+}
+
+document
+  .querySelector(".product-list")
+  ?.addEventListener("click", removeCartItem);
 
 renderCartContents();

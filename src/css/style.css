@@ -512,6 +512,18 @@ button {
   grid-column: 3;
 }
 
+.cart-card__remove {
+  grid-row: 3;
+  grid-column: 3;
+  justify-self: end;
+  width: auto;
+  margin: 0;
+  padding: 0.25em 0.5em;
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  font-size: var(--small-font);
+}
+
 /* =========================================
    15. FOOTER
 ========================================= */
