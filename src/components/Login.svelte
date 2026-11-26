@@ -1,6 +1,6 @@
 <script lang="ts">
   import { login, userStore } from "../js/auth.svelte.ts";
-  import { setLocalStorage } from "../js/utils.mts";
+  import { getParam } from "../js/utils.mts";
   import { onMount } from "svelte";
 
   let {
