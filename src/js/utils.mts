@@ -26,6 +26,17 @@ export function setLocalStorage(key: string, data: unknown) {
   localStorage.setItem(key, JSON.stringify(data));
 }
 
+export function updateCartCount() {
+  const cart = getLocalStorage("so-cart");
+  const count = Array.isArray(cart) ? cart.length : 0;
+  const countElement = document.getElementById("cartCount");
+
+  if (countElement) {
+    countElement.textContent = count.toString();
+    countElement.hidden = count === 0;
+  }
+}
+
 export function getParam(param: string): string | null {
   return new URLSearchParams(window.location.search).get(param);
 }

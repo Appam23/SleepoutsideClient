@@ -1,5 +1,5 @@
 import type { Product } from "./types.mts";
-import { getLocalStorage, setLocalStorage } from "./utils.mts";
+import { getLocalStorage, setLocalStorage, updateCartCount } from "./utils.mts";
 import { findProductById } from "./productData.mts";
 
 function addProductToCart(product: Product) {
@@ -14,19 +14,14 @@ function addProductToCart(product: Product) {
   cart.push(product);
 
   setLocalStorage("so-cart", cart);
+  updateCartCount();
 
-  // Cart icon pulse animation
   const cartIcon = document.getElementById("cartDiv");
-  const addToCartBtn = document.getElementById("addToCart");
-
-  addToCartBtn?.addEventListener("click", () => {
-    cartIcon?.classList.add("pulse");
-  });
-
-  cartIcon?.addEventListener("animationend", () => {
-    cartIcon?.classList.remove("pulse");
-  });
-
+  if (cartIcon) {
+    cartIcon.classList.remove("pulse");
+    void cartIcon.offsetWidth;
+    cartIcon.classList.add("pulse");
+  }
 }
 
 async function addToCartHandler(e: Event) {

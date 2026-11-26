@@ -27,17 +27,18 @@ const title = product.data.nameWithoutBrand;
 
         <img
           class="divider"
-          src={"../" + product.data.image}
-          alt={product.data.nameWithoutBrand}
+          src={product.data.images.primaryExtraLarge}
+          alt={product.data.name}
         />
 
         <p class="product-card__price">${product.data.finalPrice}</p>
 
         <p class="product__color">{product.data.colors[0].colorName}</p>
 
-        <p class="product__description">
-          {product.data.descriptionHtmlSimple}
-        </p>
+        <div
+          class="product__description"
+          set:html={product.data.descriptionHtmlSimple}
+        />
 
         <div class="product-detail__add">
           <button id="addToCart" data-id={product.data.id}>Add to Cart</button>
