@@ -31,6 +31,8 @@ function cartItemTemplate(item: CartItem, index: number) {
   <a href="#" class="cart-card__image">
     <img
       src="${item.images.primaryLarge}"
+      srcset="${item.images.primarySmall} 80w, ${item.images.primaryMedium} 160w, ${item.images.primaryLarge} 320w, ${item.images.primaryExtraLarge} 600w"
+      sizes="(min-width: 1300px) 325px, 25vw"
       alt="${item.name}"
     />
   </a>

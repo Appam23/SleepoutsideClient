@@ -568,6 +568,12 @@ button:focus-visible {
   grid-column: 1;
 }
 
+.cart-card__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .cart-card p {
   margin-top: 0;
 }

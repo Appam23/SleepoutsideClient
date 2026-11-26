@@ -28,6 +28,8 @@ const title = product.data.nameWithoutBrand;
         <img
           class="divider"
           src={product.data.images.primaryExtraLarge}
+          srcset={`${product.data.images.primarySmall} 80w, ${product.data.images.primaryMedium} 160w, ${product.data.images.primaryLarge} 320w, ${product.data.images.primaryExtraLarge} 600w`}
+          sizes="(min-width: 532px) 500px, calc(100vw - 32px)"
           alt={product.data.name}
         />
 

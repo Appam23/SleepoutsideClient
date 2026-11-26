@@ -49,12 +49,23 @@ async function displayProducts() {
       link.href = `/products/${encodeURIComponent(product.id)}/`;
 
       const image = document.createElement("img");
-      const imageUrl = product.images?.primaryMedium;
+      const images = product.images;
+      const imageUrl = images?.primaryMedium;
 
       if (imageUrl) {
         image.src = imageUrl.startsWith("//")
           ? `https:${imageUrl}`
           : imageUrl;
+      }
+      if (images) {
+        image.srcset = [
+          `${images.primarySmall} 80w`,
+          `${images.primaryMedium} 160w`,
+          `${images.primaryLarge} 320w`,
+          `${images.primaryExtraLarge} 600w`,
+        ].join(", ");
+        image.sizes =
+          "(min-width: 900px) 250px, (min-width: 600px) 30vw, 90vw";
       }
       image.alt = product.name;
 
