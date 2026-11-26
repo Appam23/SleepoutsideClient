@@ -14,31 +14,28 @@ function addProductToCart(product: Product) {
   cart.push(product);
 
   setLocalStorage("so-cart", cart);
-
-  // Cart icon pulse animation
-  const cartIcon = document.getElementById("cartDiv");
-  const addToCartBtn = document.getElementById("addToCart");
-
-  addToCartBtn?.addEventListener("click", () => {
-    cartIcon?.classList.add("pulse");
-  });
-
-  cartIcon?.addEventListener("animationend", () => {
-    cartIcon?.classList.remove("pulse");
-  });
-
+  window.dispatchEvent(new CustomEvent("cart-updated"));
 }
 
 async function addToCartHandler(e: Event) {
   const button = e.currentTarget as HTMLButtonElement;
   const productId = button.dataset.id;
+  const selectedColor = document.querySelector<HTMLInputElement>(
+    'input[name="color"]:checked',
+  )?.value;
 
-  if (!productId) return;
+  if (!productId || !selectedColor) return;
 
   const product = await findProductById(productId);
+  const color = product?.colors.find(
+    (productColor) => productColor.colorCode === selectedColor,
+  );
 
-  if (product) {
-    addProductToCart(product);
+  if (product && color) {
+    addProductToCart({
+      ...product,
+      colors: [color],
+    });
   }
 }
 

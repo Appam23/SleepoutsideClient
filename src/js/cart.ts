@@ -1,25 +1,34 @@
-import { getLocalStorage } from "./utils.mjs";
-import type { Product } from "./types.mjs";
+import { getLocalStorage } from "./utils.mts";
+import type { Product } from "./types.mts";
 
 function renderCartContents() {
-  const cartItems = getLocalStorage("so-cart");
-  const htmlItems = cartItems.map((item: Product) => cartItemTemplate(item));
   const listEl = document.querySelector(".product-list");
-  if (listEl) listEl.innerHTML = htmlItems.join("");
+  if (!listEl) return;
+
+  const storedCart = getLocalStorage("so-cart");
+  const cartItems: Product[] = Array.isArray(storedCart) ? storedCart : [];
+
+  if (cartItems.length === 0) {
+    listEl.innerHTML = '<li class="empty-cart">Your cart is empty.</li>';
+    return;
+  }
+
+  listEl.innerHTML = cartItems
+    .map((item: Product) => cartItemTemplate(item))
+    .join("");
 }
 
 function cartItemTemplate(item: Product) {
+  const image = item.images?.primarySmall;
+  const colorName = item.colors?.[0]?.colorName ?? "Selected color";
   const newItem = `<li class="cart-card divider">
   <a href="#" class="cart-card__image">
-    <img
-      src="${item.image}"
-      alt="${item.name}"
-    />
+    ${image ? `<img src="${image}" alt="${item.name}" />` : ""}
   </a>
   <a href="#">
     <h2 class="card__name">${item.name}</h2>
   </a>
-  <p class="cart-card__color">${item.colors[0].colorName}</p>
+  <p class="cart-card__color">${colorName}</p>
   <p class="cart-card__quantity">qty: 1</p>
   <p class="cart-card__price">$${item.finalPrice}</p>
 </li>`;

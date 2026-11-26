@@ -1,6 +1,6 @@
 import { getLocalStorage, setLocalStorage } from "./utils.mts";
-const baseURL = import.meta.env.PUBLIC_SERVER_URL;
-
+const baseURL = import.meta.env.PUBLIC_SERVER_URL ??
+                "http://localhost:3000/api/v1/";
 interface UserStore {
   isLoggedIn:boolean,
   user?:{
@@ -29,6 +29,25 @@ export async function login(email:string, password:string) {
     throw new Error(data.error.message);
   }
   
+}
+
+export async function register(email:string, password:string, name:string) {
+  const res = await fetch(`${baseURL}users`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password, name }),
+  });
+  const data = await res.json();
+
+  if (res.ok) {
+    userStore.user = data.user;
+    userStore.isLoggedIn = true;
+    userStore.token = data.token;
+    setLocalStorage("so-user", userStore);
+    return data;
+  }
+
+  throw new Error(data.error?.message ?? "Registration failed");
 }
 
 export function logout() {
