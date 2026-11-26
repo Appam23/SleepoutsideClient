@@ -19,7 +19,7 @@
     } else {
       // if we get an error back...it means there is something wrong with our token and we should log the user out.
       logout();
-      window.location.href = `login/?redirect=${window.location.pathname}`;
+      window.location.href = `/login/?redirect=${encodeURIComponent(window.location.pathname)}`;
     }
   }
   
