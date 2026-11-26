@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {userStore, logout } from "../js/auth.svelte.ts";
+  import { userStore, logout, checkAuth } from "../js/auth.svelte.ts";
   import { onMount } from "svelte";
   const baseURL = import.meta.env.PUBLIC_SERVER_URL;
   let profile = $state("");
@@ -26,7 +26,10 @@
   async function init() {
     profile = await getProfile();
   }
-  onMount(init);
+  onMount(() => {
+    checkAuth();
+    void init();
+  });
 </script>
 
 {#if userStore.isLoggedIn}
