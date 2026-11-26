@@ -1,5 +1,41 @@
-import { getLocalStorage, setLocalStorage } from "./utils.mts";
+import {
+  getLocalStorage,
+  notifyCartChanged,
+  setLocalStorage,
+} from "./utils.mts";
 const baseURL = import.meta.env.PUBLIC_SERVER_URL;
+
+function cartForUser(userId: string) {
+  const key = `so-cart:${userId}`;
+  const storedCart = getLocalStorage(key);
+  const activeCart = getLocalStorage("so-cart");
+  const savedCartExists = localStorage.getItem(key) !== null;
+  const normalizeCart = (cart: unknown) =>
+    Array.isArray(cart) ? cart : cart ? [cart] : [];
+  const cart = savedCartExists
+    ? [...normalizeCart(storedCart), ...normalizeCart(activeCart)]
+    : normalizeCart(activeCart);
+
+  setLocalStorage(key, cart);
+  setLocalStorage("so-cart", cart);
+  notifyCartChanged();
+}
+
+function saveCartAndClear(userId?: string) {
+  const storedCart = getLocalStorage("so-cart");
+  const cart = Array.isArray(storedCart)
+    ? storedCart
+    : storedCart
+      ? [storedCart]
+      : [];
+
+  if (userId) {
+    setLocalStorage(`so-cart:${userId}`, cart);
+  }
+
+  setLocalStorage("so-cart", []);
+  notifyCartChanged();
+}
 
 interface UserStore {
   isLoggedIn:boolean,
@@ -20,6 +56,7 @@ export async function login(email:string, password:string) {
   })
   const data = await res.json();
   if(res.ok) {
+    cartForUser(data.user._id);
     userStore.user = data.user;
     userStore.isLoggedIn = true;
     userStore.token = data.token;
@@ -43,6 +80,7 @@ export async function register(email: string, password: string, name: string) {
     throw new Error(data.error?.message ?? data.message ?? "Registration failed.");
   }
 
+  cartForUser(data.user._id);
   userStore.user = data.user;
   userStore.isLoggedIn = true;
   userStore.token = data.token;
@@ -51,6 +89,7 @@ export async function register(email: string, password: string, name: string) {
 }
 
 export function logout() {
+  saveCartAndClear(userStore.user?._id);
   userStore.user = undefined;
   userStore.token = "";
   userStore.isLoggedIn = false;
