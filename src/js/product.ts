@@ -1,20 +1,20 @@
-import type { Product } from "./types.mts";
-import { getLocalStorage, setLocalStorage, updateCartCount } from "./utils.mts";
+import type { CartItem, Product } from "./types.mts";
+import { getLocalStorage, notifyCartChanged, setLocalStorage } from "./utils.mts";
 import { findProductById } from "./productData.mts";
 
-function addProductToCart(product: Product) {
+function addProductToCart(product: Product, selectedColorCode: string) {
   const storedCart = getLocalStorage("so-cart");
 
-  const cart: Product[] = Array.isArray(storedCart)
+  const cart: CartItem[] = Array.isArray(storedCart)
     ? storedCart
     : storedCart
       ? [storedCart]
       : [];
 
-  cart.push(product);
+  cart.push({ ...product, selectedColorCode });
 
   setLocalStorage("so-cart", cart);
-  updateCartCount();
+  notifyCartChanged();
 
   const cartIcon = document.getElementById("cartDiv");
   if (cartIcon) {
@@ -30,12 +30,31 @@ async function addToCartHandler(e: Event) {
 
   if (!productId) return;
 
+  const selectedColor = document.querySelector<HTMLInputElement>(
+    'input[name="product-color"]:checked',
+  );
+  if (!selectedColor) {
+    console.error("Cannot add product without selecting a color.");
+    return;
+  }
+
   const product = await findProductById(productId);
 
   if (product) {
-    addProductToCart(product);
+    addProductToCart(product, selectedColor.value);
   }
 }
+
+document
+  .querySelectorAll<HTMLInputElement>('input[name="product-color"]')
+  .forEach((input) => {
+    input.addEventListener("change", () => {
+      const selectedColorName = document.getElementById("selectedColorName");
+      if (selectedColorName) {
+        selectedColorName.textContent = input.dataset.colorName ?? "";
+      }
+    });
+  });
 
 document
   .getElementById("addToCart")

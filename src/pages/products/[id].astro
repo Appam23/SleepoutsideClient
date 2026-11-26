@@ -33,7 +33,26 @@ const title = product.data.nameWithoutBrand;
 
         <p class="product-card__price">${product.data.finalPrice}</p>
 
-        <p class="product__color">{product.data.colors[0].colorName}</p>
+        <fieldset class="product-color-picker">
+          <legend>
+            Color: <span id="selectedColorName">{product.data.colors[0].colorName}</span>
+          </legend>
+          <div class="product-color-options">
+            {product.data.colors.map((color, index) => (
+              <label class="product-color-option">
+                <input
+                  type="radio"
+                  name="product-color"
+                  value={color.colorCode}
+                  data-color-name={color.colorName}
+                  checked={index === 0}
+                />
+                <img src={color.colorChipImageSrc} alt="" />
+                <span>{color.colorName}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <div
           class="product__description"

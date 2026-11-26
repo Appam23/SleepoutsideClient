@@ -1,16 +1,16 @@
 import {
   getLocalStorage,
+  notifyCartChanged,
   setLocalStorage,
-  updateCartCount,
 } from "./utils.mjs";
-import type { Product } from "./types.mjs";
+import type { CartItem } from "./types.mjs";
 
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart");
   const listEl = document.querySelector(".product-list");
   if (!listEl) return;
 
-  const htmlItems = cartItems.map((item: Product, index: number) =>
+  const htmlItems = cartItems.map((item: CartItem, index: number) =>
     cartItemTemplate(item, index),
   );
   listEl.innerHTML = htmlItems.length
@@ -18,7 +18,10 @@ function renderCartContents() {
     : '<li class="cart-empty">Your cart is empty.</li>';
 }
 
-function cartItemTemplate(item: Product, index: number) {
+function cartItemTemplate(item: CartItem, index: number) {
+  const selectedColor =
+    item.colors.find((color) => color.colorCode === item.selectedColorCode) ??
+    item.colors[0];
   const newItem = `<li class="cart-card divider">
   <a href="#" class="cart-card__image">
     <img
@@ -29,7 +32,7 @@ function cartItemTemplate(item: Product, index: number) {
   <a href="#">
     <h2 class="card__name">${item.name}</h2>
   </a>
-  <p class="cart-card__color">${item.colors[0].colorName}</p>
+  <p class="cart-card__color">${selectedColor.colorName}</p>
   <p class="cart-card__quantity">qty: 1</p>
   <p class="cart-card__price">$${item.finalPrice}</p>
   <button type="button" class="cart-card__remove" data-remove-index="${index}">
@@ -63,7 +66,7 @@ function removeCartItem(event: Event) {
 
   cartItems.splice(index, 1);
   setLocalStorage("so-cart", cartItems);
-  updateCartCount();
+  notifyCartChanged();
   renderCartContents();
 }
 

@@ -33,6 +33,10 @@ export interface Product {
   finalPrice: number;
 }
 
+export interface CartItem extends Product {
+  selectedColorCode?: string;
+}
+
 export interface Color {
   colorCode: string;
   colorName: string;
