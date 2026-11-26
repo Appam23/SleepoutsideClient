@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import SearchBar from "./SearchBar.svelte";
   import UserMenu from "./UserMenu.svelte";
   import { getLocalStorage } from "../js/utils.mts";
 
@@ -28,6 +29,7 @@
     <a href="/"> Sleep<span class="highlight">Outside</span></a>
   </div>
   <nav class="menu-right">
+    <SearchBar />
     <div class="user-menu-container">
       <UserMenu />
     </div>

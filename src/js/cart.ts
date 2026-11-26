@@ -6,7 +6,12 @@ import {
 import type { CartItem } from "./types.mjs";
 
 function renderCartContents() {
-  const cartItems = getLocalStorage("so-cart");
+  const storedCart = getLocalStorage("so-cart");
+  const cartItems = Array.isArray(storedCart)
+    ? storedCart
+    : storedCart && typeof storedCart === "object"
+      ? [storedCart]
+      : [];
   const listEl = document.querySelector(".product-list");
   if (!listEl) return;
 

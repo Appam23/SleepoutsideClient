@@ -6,22 +6,49 @@
   import ProductSummary from "./ProductSummary.svelte";
 
   let category = $state("");
+  let query = $state("");
   let products: Product[] = $state([]);
+  let loading = $state(true);
+  let errorMessage = $state("");
 
   async function init() {
     category = getParam("category") || "";
+    query = getParam("q")?.trim() || "";
 
-    const data = await getProducts("", category);
-    products = data.results;
+    try {
+      const data = await getProducts(query, category);
+      products = data.results;
+    } catch (error) {
+      console.error("Unable to load products:", error);
+      errorMessage = "Unable to load products. Please try again.";
+    } finally {
+      loading = false;
+    }
   }
 
-  onMount(init);
+  onMount(() => {
+    void init();
+  });
 </script>
 
-<h2>Top products: {category}</h2>
+<h2>
+  {query
+    ? `Search results for "${query}"`
+    : category
+      ? `Top products: ${category}`
+      : "Top products"}
+</h2>
 
 <ul class="product-list">
-  {#each products as product}
-    <ProductSummary product={product} />
-  {/each}
+  {#if loading}
+    <li role="status">Loading products...</li>
+  {:else if errorMessage}
+    <li role="alert">{errorMessage}</li>
+  {:else if products.length === 0}
+    <li>No products found.</li>
+  {:else}
+    {#each products as product}
+      <ProductSummary product={product} />
+    {/each}
+  {/if}
 </ul>
