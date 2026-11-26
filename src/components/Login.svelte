@@ -57,6 +57,7 @@
   </label>
   <button type="submit">Login</button>
 </form>
+<a class="register-button" href="/register/">Register a new account</a>
 
 <style>
   .login-form {
@@ -83,6 +84,19 @@
     padding: 0.5rem;
     font-size: 1rem;
     cursor: pointer;
+  }
+  .register-button:link,
+  .register-button:visited {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    text-decoration: none;
+  }
+  .register-button:hover {
+    text-decoration: underline;
   }
   .error {
     color: red;
