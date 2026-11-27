@@ -571,8 +571,12 @@ button:focus-visible {
   display: inline-block;
   padding: 0.5em 1em;
   background-color: var(--light-green);
-  color: var(--dark-green);
   text-decoration: none;
+}
+
+.cart-checkout:link,
+.cart-checkout:visited {
+  color: var(--dark-green);
 }
 
 .cart-checkout:hover {
