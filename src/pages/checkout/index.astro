@@ -1,10 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Checkout from "../../components/Checkout.svelte";
 const title = "Checkout";
 ---
 
 <Layout title={title}>
-    <section class="products">
-        <h2>Review & Place your Order</h2>
-      </section>
+  <section class="products">
+    <Checkout client:load />
+  </section>
 </Layout>

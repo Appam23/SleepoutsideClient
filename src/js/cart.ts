@@ -12,6 +12,18 @@ function renderCartContents() {
     : storedCart && typeof storedCart === "object"
       ? [storedCart]
       : [];
+  const cartFooter = document.querySelector<HTMLElement>(".cart-footer");
+  cartFooter?.classList.toggle("hide", cartItems.length === 0);
+
+  const total = cartItems.reduce(
+    (sum: number, item: CartItem) => sum + item.finalPrice,
+    0,
+  );
+  const cartTotal = document.querySelector<HTMLElement>(".cart-total");
+  if (cartTotal) {
+    cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+  }
+
   const listEl = document.querySelector(".product-list");
   if (!listEl) return;
 
